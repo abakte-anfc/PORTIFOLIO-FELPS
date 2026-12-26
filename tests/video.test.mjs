@@ -6,15 +6,73 @@ import { createRoot } from "react-dom/client";
 import { JSDOM } from "jsdom";
 import { portfolio } from "../src/data/portfolio.js";
 
-test("only the first two portfolio videos preload metadata, all have posters, none autoplay", async () => {
+function setupDom() {
+  const dom = new JSDOM('<div id="root"></div>');
+  globalThis.window = dom.window;
+  globalThis.document = dom.window.document;
+  globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+  window.HTMLMediaElement.prototype.play = function () {
+    return Promise.resolve();
+  };
+  window.HTMLMediaElement.prototype.pause = () => {};
+  return createRoot(document.getElementById("root"));
+}
+
+test("portfolio videos render as vertical frames with posters, no controls, no autoplay", async () => {
   const { VideoCard } = await import("../.test-build/VideoCard.js");
   const videos = [...portfolio.chapters.flatMap(chapter => chapter.videos), ...portfolio.universe.videos];
-  for (const [index, video] of videos.entries()) {
+  for (const video of videos) {
     const html = renderToStaticMarkup(React.createElement(VideoCard, { video }));
-    assert.ok(html.includes(`preload="${index < 2 ? "metadata" : "none"}"`), video.title);
-    assert.ok(html.includes(`poster="${video.poster}"`) && video.poster, `${video.title} poster`);
-    assert.ok(!html.toLowerCase().includes("autoplay"));
+    assert.ok(html.includes('class="video-card reel-frame'), video.title);
+    assert.ok(video.poster && html.includes(video.poster), `${video.title} poster`);
+    assert.ok(html.includes('muted=""'), `${video.title} muted`);
+    assert.ok(html.includes('preload="none"'), `${video.title} preload`);
+    assert.ok(!html.includes("controls"), `${video.title} controls`);
+    assert.ok(!html.toLowerCase().includes("autoplay"), `${video.title} autoplay`);
+    assert.equal(html.includes("reel-square"), video.shape === "square", `${video.title} shape`);
   }
+  assert.ok(videos.some((video) => video.shape === "square"));
+});
+
+test("clicking a frame opens the fullscreen player with sound and controls", async () => {
+  const { VideoCard, VideoModalProvider } = await import("../.test-build/VideoCard.js");
+  const root = setupDom();
+  await act(async () =>
+    root.render(
+      React.createElement(VideoModalProvider, null,
+        React.createElement(VideoCard, { video: { title: "Meu projeto", src: "/videos/projeto.mp4" } }),
+      ),
+    ),
+  );
+  await act(async () => document.querySelector("button.reel-open").click());
+  const dialog = document.querySelector('[role="dialog"][aria-modal="true"]');
+  assert.ok(dialog);
+  assert.equal(dialog.getAttribute("aria-label"), "Meu projeto");
+  const player = dialog.querySelector("video[controls]");
+  assert.ok(player.getAttribute("src").endsWith("/videos/projeto.mp4"));
+  assert.equal(player.muted, false);
+  assert.ok(dialog.textContent.includes("FECHAR ✕"));
+  await act(async () => root.unmount());
+});
+
+test("escape closes the player and returns focus to the frame", async () => {
+  const { VideoCard, VideoModalProvider } = await import("../.test-build/VideoCard.js");
+  const root = setupDom();
+  await act(async () =>
+    root.render(
+      React.createElement(VideoModalProvider, null,
+        React.createElement(VideoCard, { video: { title: "Meu projeto", src: "/videos/projeto.mp4" } }),
+      ),
+    ),
+  );
+  const opener = document.querySelector("button.reel-open");
+  await act(async () => { opener.focus(); opener.click(); });
+  await act(async () =>
+    document.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape", bubbles: true })),
+  );
+  assert.equal(document.querySelector('[role="dialog"]'), null);
+  assert.equal(document.activeElement, opener);
+  await act(async () => root.unmount());
 });
 
 test("missing videos render a reserved slot, never a broken player", async () => {
@@ -26,20 +84,8 @@ test("missing videos render a reserved slot, never a broken player", async () =>
     }),
   );
   assert.ok(!html.includes("<video"));
+  assert.ok(!html.includes("reel-open"));
   assert.ok(html.includes("Vídeo em breve"));
-});
-
-test("video playback is manual, lazy, and exposes an accessible description", async () => {
-  const { VideoCard } = await import("../.test-build/VideoCard.js");
-  const html = renderToStaticMarkup(
-    React.createElement(VideoCard, {
-      video: { title: "Meu projeto", src: "/videos/projeto.mp4" },
-    }),
-  );
-  assert.ok(html.includes('controls=""'));
-  assert.ok(html.includes('preload="none"'));
-  assert.ok(html.includes('aria-label="Meu projeto"'));
-  assert.ok(!html.toLowerCase().includes("autoplay"));
 });
 
 test("unsupported paths and missing files fall back to a reserved slot", async () => {

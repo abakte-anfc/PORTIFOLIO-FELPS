@@ -13,6 +13,7 @@ import { UniverseSection } from "./components/UniverseSection.jsx";
 import { VideoCollection } from "./components/VideoCollection.jsx";
 import { ScrollMotion } from "./components/ScrollMotion.tsx";
 import { CheckerArtwork } from "./components/CheckerArtwork.jsx";
+import { VideoModalProvider } from "./components/VideoModal.jsx";
 import "./styles.css";
 
 const colors = {
@@ -28,6 +29,7 @@ export default function App() {
     content: <VideoCollection videos={chapter.videos} title={chapter.title} />,
   }));
   return (
+    <VideoModalProvider>
     <PortfolioShell className="portfolio-site" colors={colors}>
       <a className="portfolio-skip" href="#conteudo">
         Pular para o conteúdo
@@ -121,5 +123,6 @@ export default function App() {
         <a href="#cover">Voltar ao topo ↑</a>
       </footer>
     </PortfolioShell>
+    </VideoModalProvider>
   );
 }

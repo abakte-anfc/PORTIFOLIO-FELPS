@@ -592,6 +592,120 @@ a {
   color: var(--ftp-soft);
   font-size: 13px;
 }
+/* Moldura vertical: o vídeo preenche, a legenda fica por cima. */
+.reel-frame {
+  border: none;
+  background: none;
+  height: auto;
+}
+.reel-frame .video-stage {
+  aspect-ratio: 9/16;
+  border-radius: 18px;
+  background: #1c3846;
+  box-shadow: 0 0 0 3px var(--cream), 0 18px 40px -18px #0008;
+  transform: translateZ(0);
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.5s;
+}
+.reel-frame.reel-square .video-stage {
+  aspect-ratio: 1;
+}
+.reel-frame .video-stage.has-video:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 0 0 3px var(--cream), 0 28px 50px -18px #000a;
+}
+.reel-frame .video-stage video,
+.reel-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: none;
+}
+.reel-poster {
+  z-index: 2;
+  transition: opacity 0.35s;
+}
+.is-playing .reel-poster {
+  opacity: 0;
+}
+.reel-open {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+.reel-open:focus-visible {
+  outline: 3px solid var(--cream);
+  outline-offset: -7px;
+  border-radius: 18px;
+}
+.reel-frame figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 3;
+  padding: 34px 14px 12px;
+  background: linear-gradient(transparent, #0b1d26cc);
+  color: #fff;
+  font-weight: 600;
+}
+.reel-frame.video-card figcaption {
+  background: linear-gradient(transparent, #0b1d26cc);
+  color: #fff;
+}
+.reel-frame .video-reserved figcaption {
+  color: var(--cream);
+}
+
+/* Player em tela cheia */
+.video-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: #0d1f28f2;
+  animation: video-modal-in 0.3s ease-out;
+}
+.video-modal video {
+  max-width: 92vw;
+  max-height: 86vh;
+  border-radius: 18px;
+  box-shadow: 0 0 0 3px var(--cream);
+  background: #000;
+}
+.video-modal-close {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  border: 0;
+  border-radius: 99px;
+  padding: 10px 16px;
+  background: var(--cream);
+  color: var(--petrol);
+  font: 700 11px/1 "Martian Mono", monospace;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+@keyframes video-modal-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .video-modal {
+    animation: none;
+  }
+  .reel-frame .video-stage {
+    transition: none;
+  }
+}
 .video-pagination {
   display: flex;
   align-items: center;
