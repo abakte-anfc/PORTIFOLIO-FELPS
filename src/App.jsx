@@ -14,6 +14,10 @@ import { StageCollection } from "./components/StageCollection.jsx";
 import { ScrollMotion } from "./components/ScrollMotion.tsx";
 import { CheckerArtwork } from "./components/CheckerArtwork.jsx";
 import { VideoModalProvider } from "./components/VideoModal.jsx";
+import { PlayCursor } from "./components/PlayCursor.jsx";
+import { Marquee } from "./components/Marquee.jsx";
+
+const marqueeWords = ["CRIAÇÃO", "NARRATIVA", "MOVIMENTO", "RITMO", "DETALHE"];
 import "./styles.css";
 
 const colors = {
@@ -63,6 +67,7 @@ export default function App() {
               intro="Cada pasta guarda um pedaço do trabalho. Abra, explore e descubra o que acontece em cada projeto."
             />
           </div>
+          <Marquee words={marqueeWords} />
           <UniverseSection data={portfolio.universe} years={portfolio.year} pages={pages} />
           <div className="portfolio-container folder-section about-wrapper">
             <AboutSection
@@ -123,6 +128,7 @@ export default function App() {
         <a href="#cover">Voltar ao topo ↑</a>
       </footer>
     </PortfolioShell>
+    <PlayCursor />
     </VideoModalProvider>
   );
 }

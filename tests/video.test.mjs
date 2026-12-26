@@ -171,3 +171,23 @@ test("a folder with one video shows the stage and a single list item", async () 
   assert.equal(document.querySelectorAll(".stage-item").length, 1);
   await act(async () => root.unmount());
 });
+
+test("marquee repeats the words and stays hidden from screen readers", async () => {
+  const { Marquee } = await import("../.test-build/VideoCard.js");
+  const html = renderToStaticMarkup(React.createElement(Marquee, { words: ["CRIAÇÃO", "NARRATIVA"] }));
+  assert.ok(html.includes('class="marquee"'));
+  assert.ok(html.includes('aria-hidden="true"'));
+  assert.ok(html.split("CRIAÇÃO").length - 1 >= 4);
+});
+
+test("play cursor stays off without a fine pointer", async () => {
+  const { PlayCursor } = await import("../.test-build/VideoCard.js");
+  const root = setupDom();
+  window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
+  await act(async () => root.render(React.createElement(PlayCursor)));
+  assert.equal(document.querySelector(".play-cursor"), null);
+  window.matchMedia = (q) => ({ matches: q === "(pointer: fine)", addEventListener() {}, removeEventListener() {} });
+  await act(async () => root.render(React.createElement("div", null, React.createElement(PlayCursor, { key: "b" }))));
+  assert.ok(document.querySelector(".play-cursor"));
+  await act(async () => root.unmount());
+});

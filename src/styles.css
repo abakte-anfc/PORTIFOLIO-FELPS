@@ -1182,3 +1182,73 @@ a {
     margin-top: 0;
   }
 }
+
+/* Cursor PLAY sobre os vídeos */
+.play-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 150;
+  pointer-events: none;
+}
+.play-cursor span {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  margin: -42px 0 0 -42px;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--petrol);
+  font: 700 11px/1 "Martian Mono", monospace;
+  letter-spacing: 0.12em;
+  box-shadow: 0 10px 30px -10px #0007;
+  transform: scale(0);
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.play-cursor.is-on span {
+  transform: scale(1);
+}
+.has-play-cursor .reel-frame .has-video,
+.has-play-cursor .reel-frame .reel-open {
+  cursor: none;
+}
+
+/* Letreiro entre Projetos e Meu universo */
+.marquee {
+  overflow: hidden;
+  margin: 40px 0 0;
+  padding: 18px 0;
+  background: var(--petrol);
+  color: var(--cream);
+  transform: rotate(-1.5deg);
+  width: 104%;
+  margin-left: -2%;
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-run 26s linear infinite;
+}
+.marquee-half {
+  display: inline-flex;
+  gap: 48px;
+  padding-right: 48px;
+  white-space: nowrap;
+  font: 700 clamp(22px, 3vw, 38px)/1 "Martian Mono", monospace;
+  letter-spacing: -0.03em;
+}
+.marquee i {
+  font-style: normal;
+  opacity: 0.45;
+}
+@keyframes marquee-run {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
