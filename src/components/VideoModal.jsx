@@ -10,6 +10,7 @@ export function useVideoModal() {
 // ou no botão, e devolve o foco à moldura que o abriu.
 export function VideoModalProvider({ children }) {
   const [video, setVideo] = useState(null);
+  const [failed, setFailed] = useState(false);
   const returnFocus = useRef(null);
   const closeButton = useRef(null);
   const player = useRef(null);
@@ -17,29 +18,41 @@ export function VideoModalProvider({ children }) {
   const open = useCallback((next, opener) => {
     document.querySelectorAll("video").forEach((element) => element.pause?.());
     returnFocus.current = opener || document.activeElement;
+    setFailed(false);
     setVideo(next);
   }, []);
 
   const close = useCallback(() => {
     player.current?.pause?.();
     setVideo(null);
-    const target = returnFocus.current;
-    returnFocus.current = null;
-    target?.focus?.();
   }, []);
 
   useEffect(() => {
-    if (!video) return;
+    if (!video) {
+      // Só depois que a página deixa de ser inerte o foco pode voltar.
+      const target = returnFocus.current;
+      returnFocus.current = null;
+      target?.focus?.();
+      return;
+    }
     closeButton.current?.focus();
     if (player.current) player.current.muted = false;
+    const root = document.documentElement;
+    const previousOverflow = root.style.overflow;
+    root.style.overflow = "hidden";
     const onKey = (event) => event.key === "Escape" && close();
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    document.addEventListener("keydown", onKey, true);
+    return () => {
+      root.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", onKey, true);
+    };
   }, [video, close]);
 
   return (
     <VideoModalContext.Provider value={{ open }}>
-      {children}
+      <div className="video-modal-page" inert={video ? true : undefined}>
+        {children}
+      </div>
       {video && (
         <div
           className="video-modal"
@@ -51,15 +64,20 @@ export function VideoModalProvider({ children }) {
           <button ref={closeButton} type="button" className="video-modal-close" onClick={close}>
             FECHAR ✕
           </button>
-          <video
-            ref={player}
-            key={video.src}
-            src={video.src}
-            poster={video.poster || undefined}
-            controls
-            autoPlay
-            playsInline
-          />
+          {failed ? (
+            <p className="video-modal-missing">Vídeo em breve</p>
+          ) : (
+            <video
+              ref={player}
+              key={video.src}
+              src={video.src}
+              poster={video.poster || undefined}
+              controls
+              autoPlay
+              playsInline
+              onError={() => setFailed(true)}
+            />
+          )}
         </div>
       )}
     </VideoModalContext.Provider>

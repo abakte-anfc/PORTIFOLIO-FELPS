@@ -651,8 +651,31 @@ a {
   background: linear-gradient(transparent, #0b1d26cc);
   color: #fff;
 }
-.reel-frame .video-reserved figcaption {
+.reel-frame .video-reserved {
   color: var(--cream);
+}
+.reel-frame .video-reserved .video-status {
+  top: 16px;
+  right: 16px;
+  bottom: auto;
+  left: auto;
+  z-index: 4;
+}
+.reel-frame .video-reserved .video-play {
+  border-color: #eee8d266;
+  background: #eee8d21a;
+}
+.reel-frame .video-reserved .video-abstract > span {
+  border-color: #eee8d233;
+}
+.video-modal-missing {
+  margin: 0;
+  padding: 28px 36px;
+  border-radius: 18px;
+  box-shadow: 0 0 0 3px var(--cream);
+  color: var(--cream);
+  font: 700 14px/1 "Martian Mono", monospace;
+  letter-spacing: 0.08em;
 }
 
 /* Player em tela cheia */

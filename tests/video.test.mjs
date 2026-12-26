@@ -191,3 +191,36 @@ test("play cursor stays off without a fine pointer", async () => {
   assert.ok(document.querySelector(".play-cursor"));
   await act(async () => root.unmount());
 });
+
+test("a fullscreen file that fails shows the coming-soon state instead of a broken player", async () => {
+  const { VideoCard, VideoModalProvider } = await import("../.test-build/VideoCard.js");
+  const root = setupDom();
+  await act(async () =>
+    root.render(React.createElement(VideoModalProvider, null,
+      React.createElement(VideoCard, { video: { title: "Sumiu", src: "/videos/sumiu.mp4" } }))),
+  );
+  await act(async () => document.querySelector("button.reel-open").click());
+  await act(async () => document.querySelector(".video-modal video").dispatchEvent(new window.Event("error")));
+  const dialog = document.querySelector('[role="dialog"]');
+  assert.ok(!dialog.querySelector("video"), "no broken player");
+  assert.ok(dialog.textContent.includes("Vídeo em breve"));
+  await act(async () => root.unmount());
+});
+
+test("the page behind the fullscreen player is inert and does not scroll", async () => {
+  const { VideoCard, VideoModalProvider } = await import("../.test-build/VideoCard.js");
+  const root = setupDom();
+  await act(async () =>
+    root.render(React.createElement(VideoModalProvider, null,
+      React.createElement(VideoCard, { video: { title: "P", src: "/videos/p.mp4" } }))),
+  );
+  const page = document.querySelector(".video-modal-page");
+  assert.ok(page && !page.hasAttribute("inert"));
+  await act(async () => document.querySelector("button.reel-open").click());
+  assert.ok(page.hasAttribute("inert"));
+  assert.equal(document.documentElement.style.overflow, "hidden");
+  await act(async () => document.querySelector(".video-modal-close").click());
+  assert.ok(!page.hasAttribute("inert"));
+  assert.equal(document.documentElement.style.overflow, "");
+  await act(async () => root.unmount());
+});

@@ -79,11 +79,16 @@ export function ScrollMotion({ children }: { children: ReactNode }) {
         gsap.utils
           .toArray<HTMLElement>(".ftp-head-title, #universe-title", root)
           .forEach((title) => {
+            // O nome acessível fica no título (h2), não nas letras soltas.
+            const heading = title.closest("h2") ?? title;
+            if (!heading.hasAttribute("aria-label")) {
+              heading.setAttribute("aria-label", title.textContent?.trim() ?? "");
+            }
             SplitText.create(title, {
               type: "chars",
               charsClass: "split-char",
               autoSplit: true,
-              aria: title.hasAttribute("aria-label") ? "none" : "auto",
+              aria: "hidden",
               onSplit: (instance) =>
                 gsap.fromTo(
                   instance.chars,
