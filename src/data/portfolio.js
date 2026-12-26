@@ -73,8 +73,8 @@ export const portfolio = {
     description:
       "A diferença não está só no conteúdo, está naquilo diante dos nossos olhos.\n\nVídeos que prendem a atenção seguem uma ciência específica que faz o público ficar grudado na tela.",
     videos: [
-      video("universe-1", "Coloração", "/videos/coloracao.mp4"),
       video("universe-2", "Dr. Bernardo — Resgate da autoestima", "/videos/dr-bernardo-resgate-da-autoestima.mp4"),
+      video("universe-1", "Coloração", "/videos/coloracao.mp4"),
       video("universe-3", "Vídeo legalzão", "/videos/video-legalzao.mp4"),
     ],
   },

@@ -831,48 +831,6 @@ a {
   text-decoration: underline;
   text-underline-offset: 5px;
 }
-.universe-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: 310px 310px;
-  gap: 20px;
-}
-.universe-item {
-  min-width: 0;
-}
-.universe-item-0,
-.universe-item-3 {
-  grid-column: span 2;
-}
-.universe-item .video-card {
-  display: flex;
-  flex-direction: column;
-}
-.universe-item .video-stage {
-  flex: 1;
-  min-height: 0;
-  aspect-ratio: auto;
-}
-.universe-item-1 .video-stage {
-  background: #bcc9c7;
-}
-.universe-item-2 .video-stage {
-  background: #dedac4;
-}
-.universe-item-3 .video-stage {
-  background: var(--petrol);
-  color: var(--cream);
-}
-.universe-item-3 .video-play {
-  background: transparent;
-  border-color: #eee8d280;
-}
-.universe-item-3 .video-abstract > span {
-  border-color: #eee8d21f;
-}
-.universe-item-3 .video-abstract > span:nth-child(2) {
-  border-color: #eee8d21a;
-}
 .about-wrapper {
   padding-bottom: 72px;
 }
@@ -1093,15 +1051,6 @@ a {
   .gallery-heading-side {
     max-width: 440px;
   }
-  .universe-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: 290px 240px 290px;
-    gap: 14px;
-  }
-  .universe-item-0,
-  .universe-item-3 {
-    grid-column: span 2;
-  }
   .video-card figcaption {
     padding: 14px 12px;
     font-size: 12px;
@@ -1147,13 +1096,6 @@ a {
   .hero-bottom > a {
     display: none;
   }
-  .universe-grid {
-    grid-template-columns: 1fr;
-    grid-template-rows: repeat(4, 260px);
-  }
-  .universe-item {
-    grid-column: auto;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -1168,12 +1110,6 @@ a {
   }
 }
 
-/* Three videos in Meu universo: one feature and two supporting cards. */
-.universe-grid:has(> :nth-child(3):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 310px 310px; }
-@media (max-width: 760px) {
-  .universe-grid:has(> :nth-child(3):last-child) { grid-template-columns: 1fr; grid-template-rows: repeat(3, 290px); }
-  .universe-grid:has(> :nth-child(3):last-child) > .universe-item { grid-column: auto; }
-}
 
 /* Local title font, shared by the hero, section headings and project folders. */
 @font-face { font-family: "Martian Mono"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/martian-mono-700.ttf") format("truetype"); }
@@ -1210,5 +1146,39 @@ a {
 
   .portfolio-site :is(h1, h2, h3, .ftp-band-t, .ftp-hi):hover {
     translate: 0 -3px;
+  }
+}
+
+/* Meu universo: mosaico com um vídeo em destaque e dois menores em
+   alturas desencontradas (todos verticais, sem corte). */
+.universe-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+.universe-item {
+  min-width: 0;
+}
+.universe-item-1 {
+  margin-top: 120px;
+}
+.universe-item-2 {
+  margin-top: 40px;
+}
+@media (max-width: 800px) {
+  .universe-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .universe-item-0 {
+    grid-column: span 2;
+  }
+  .universe-item-0 .video-stage {
+    aspect-ratio: 4/5;
+  }
+  .universe-item-1,
+  .universe-item-2 {
+    margin-top: 0;
   }
 }
