@@ -11,13 +11,21 @@ export const pages = [
   { id: "contact", label: "Contato" },
 ];
 
+// A capa de cada vídeo fica em public/images/posters, com o mesmo nome do arquivo.
+const posterFor = (src) =>
+  src ? src.replace(/^\/videos\//, "/images/posters/").replace(/\.mp4$/, ".jpg") : "";
+
 const video = (id, title, src = "") => ({
   id,
   title,
   src,
-  poster: "",
+  poster: posterFor(src),
   description: "",
 });
+
+const whatsappNumber = "5575982327493";
+const whatsappMessage = "Oi, Felipe! Vi seu portfólio e quero conversar sobre um vídeo.";
+export const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
 
 export const portfolio = {
   name: "Felipe Godinho",
@@ -29,7 +37,7 @@ export const portfolio = {
     lines: ["Vídeos que", "prendem.", "Sua atenção."],
     description:
       "A diferença entre vídeos que prendem e vídeos que passam despercebidos.",
-    media: { src: "", poster: "", title: "Apresentação do portfólio" },
+    media: { src: "/videos/showreel.mp4", poster: "/images/posters/showreel.jpg", title: "Showreel com trechos dos projetos" },
   },
   chapters: [
     {
@@ -38,8 +46,8 @@ export const portfolio = {
       tab: "01 / Seleção",
       points: ["Projetos", "Histórias", "Vídeos"],
       videos: [
-        { ...video("selected-1", "IA", "/videos/ia.mp4"), preload: "auto" },
-        { ...video("selected-2", "O diferencial está na sua história", "/videos/o-diferencial-esta-na-sua-historia.mp4"), preload: "auto" },
+        { ...video("selected-1", "IA", "/videos/ia.mp4"), preload: "metadata" },
+        { ...video("selected-2", "O diferencial está na sua história", "/videos/o-diferencial-esta-na-sua-historia.mp4"), preload: "metadata" },
       ],
     },
     {
@@ -90,8 +98,13 @@ export const portfolio = {
     heading: "Fale comigo",
     message:
       "Imagine seus vídeos não só sendo assistidos completamente, mas fortalecendo sua autoridade e posicionando você como referência no seu nicho.\n\nFale comigo agora mesmo e eleve sua autoridade na internet com vídeos que prendem no primeiro segundo.",
+    whatsapp: {
+      label: "Chamar no WhatsApp",
+      href: whatsappHref,
+      note: "Resposta rápida. A conversa já abre com uma mensagem pronta.",
+    },
     links: [
-      { label: "WhatsApp", value: "(75) 98232-7493", href: "https://wa.me/5575982327493" },
+      { label: "WhatsApp", value: "(75) 98232-7493", href: whatsappHref },
       { label: "Instagram", value: "@felipe.asg", href: "https://www.instagram.com/felipe.asg/" },
     ],
   },

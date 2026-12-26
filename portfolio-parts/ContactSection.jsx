@@ -17,6 +17,7 @@ export function ContactSection({
   writeLabel = "Escrever",
   emptyEmailMessage = "Informações de contato em breve.",
   tabs = ["Novas possibilidades", "Contato", "Redes sociais"],
+  primaryAction,
   pages,
   disciplines,
 }) {
@@ -91,10 +92,31 @@ export function ContactSection({
                           href: "mailto:" + T,
                           children: T,
                         })
-                      : t.jsx("p", {
-                          className: "ftp-mail-placeholder",
-                          children: emptyEmailMessage,
-                        }),
+                      : primaryAction?.href
+                        ? t.jsxs("div", {
+                            className: "ftp-primary",
+                            children: [
+                              t.jsxs("a", {
+                                className: "ftp-mail-a",
+                                href: primaryAction.href,
+                                target: "_blank",
+                                rel: "noreferrer",
+                                children: [
+                                  primaryAction.label + " ",
+                                  t.jsx(S, { dir: "ne", size: 28 }),
+                                ],
+                              }),
+                              primaryAction.note &&
+                                t.jsx("p", {
+                                  className: "ftp-primary-note",
+                                  children: primaryAction.note,
+                                }),
+                            ],
+                          })
+                        : t.jsx("p", {
+                            className: "ftp-mail-placeholder",
+                            children: emptyEmailMessage,
+                          }),
                     T &&
                       t.jsxs("div", {
                         className: "ftp-btns",

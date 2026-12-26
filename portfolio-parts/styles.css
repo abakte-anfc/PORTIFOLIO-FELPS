@@ -899,6 +899,21 @@
 .ftp-mail-a:hover {
   background-size: 100% 3px;
 }
+.ftp-primary {
+  display: grid;
+  gap: 10px;
+}
+.ftp-primary .ftp-mail-a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  width: fit-content;
+}
+.ftp-primary-note {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.75;
+}
 .ftp-btns {
   display: flex;
   gap: 10px;

@@ -1,8 +1,38 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { SplitText } from "./SplitText.tsx";
 import { CheckerArtwork } from "./CheckerArtwork.jsx";
-import { VideoCard } from "./VideoCard.jsx";
+
+// Showreel da abertura: sem som, em loop, sem controles. Quem pede menos
+// movimento ao sistema vê só a capa.
+function HeroReel({ media }) {
+  const player = useRef(null);
+  useEffect(() => {
+    const element = player.current;
+    if (!element || typeof window.matchMedia !== "function") return;
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => {
+      if (query.matches) element.pause();
+      else element.play?.()?.catch?.(() => {});
+    };
+    sync();
+    query.addEventListener?.("change", sync);
+    return () => query.removeEventListener?.("change", sync);
+  }, []);
+  return (
+    <video
+      ref={player}
+      className="hero-reel"
+      src={media.src}
+      poster={media.poster || undefined}
+      muted
+      loop
+      playsInline
+      preload="auto"
+      aria-label={media.title}
+    />
+  );
+}
 
 // Mesma composição da abertura do KaKa: três linhas, texto/ações e mídia à direita.
 export function PortfolioHero({ data }) {
@@ -38,8 +68,14 @@ export function PortfolioHero({ data }) {
             <a href="#contents" className="portfolio-button">
               Explorar projetos <ArrowDown size={18} />
             </a>
-            <a href="#contact" className="portfolio-button button-outline">
-              Fale comigo <ArrowUpRight size={18} />
+            <a
+              href={data.contact.whatsapp?.href || "#contact"}
+              target={data.contact.whatsapp ? "_blank" : undefined}
+              rel="noreferrer"
+              className="portfolio-button button-outline"
+            >
+              {data.contact.whatsapp ? "Chamar no WhatsApp" : "Fale comigo"}{" "}
+              <ArrowUpRight size={18} />
             </a>
           </div>
           <div className="hero-location">
@@ -54,7 +90,7 @@ export function PortfolioHero({ data }) {
           </div>
           <div className="hero-artwork">
             {data.hero.media.src ? (
-              <VideoCard video={data.hero.media} showCaption={false} />
+              <HeroReel media={data.hero.media} />
             ) : (
               <CheckerArtwork />
             )}

@@ -15,8 +15,8 @@ Abra http://127.0.0.1:5173/.
 
 - `src/`: aplicação, estilos, dados e componentes do site.
 - `portfolio-parts/`: componentes das pastas, navegação, apresentação e contato usados pela aplicação.
-- `public/`: nove vídeos do site, duas fotos e a fonte Martian Mono.
-- `imagedele/vídeo/`: sete vídeos originais em HEVC, preservados em qualidade original. As versões H.264 compatíveis com navegador estão em `public/videos/`.
+- `public/`: nove vídeos do site, o showreel da abertura (`videos/showreel.mp4`), as capas dos vídeos (`images/posters/`, mesmo nome do vídeo em `.jpg`), as imagens do retrato e a fonte Martian Mono.
+- `imagedele/vídeo/`: os vídeos originais, preservados em qualidade original. As versões H.264 compatíveis com navegador estão em `public/videos/`.
 - `tests/`: testes de componentes, vídeos e interação no navegador.
 - `dist/`: versão compilada, gerada por `npm run build`.
 

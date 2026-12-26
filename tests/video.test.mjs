@@ -6,12 +6,13 @@ import { createRoot } from "react-dom/client";
 import { JSDOM } from "jsdom";
 import { portfolio } from "../src/data/portfolio.js";
 
-test("only the first two portfolio videos preload, without autoplay", async () => {
+test("only the first two portfolio videos preload metadata, all have posters, none autoplay", async () => {
   const { VideoCard } = await import("../.test-build/VideoCard.js");
   const videos = [...portfolio.chapters.flatMap(chapter => chapter.videos), ...portfolio.universe.videos];
   for (const [index, video] of videos.entries()) {
     const html = renderToStaticMarkup(React.createElement(VideoCard, { video }));
-    assert.ok(html.includes(`preload="${index < 2 ? "auto" : "none"}"`), video.title);
+    assert.ok(html.includes(`preload="${index < 2 ? "metadata" : "none"}"`), video.title);
+    assert.ok(html.includes(`poster="${video.poster}"`) && video.poster, `${video.title} poster`);
     assert.ok(!html.toLowerCase().includes("autoplay"));
   }
 });

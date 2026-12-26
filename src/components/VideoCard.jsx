@@ -42,7 +42,11 @@ export function VideoCard({
             ref={player}
             key={src}
             controls
-            preload={video.preload === "auto" ? "auto" : "none"}
+            preload={
+              ["auto", "metadata"].includes(video.preload)
+                ? video.preload
+                : "none"
+            }
             playsInline
             poster={poster || undefined}
             aria-label={video.title}

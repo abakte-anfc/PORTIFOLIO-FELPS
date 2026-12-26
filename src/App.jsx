@@ -38,8 +38,13 @@ export default function App() {
           <span aria-hidden="true">✳</span>
         </a>
         <span>PORTFÓLIO / {portfolio.year}</span>
-        <a href="#contact" className="topline-contact">
-          Fale comigo <ArrowUpRight size={14} />
+        <a
+          href={portfolio.contact.whatsapp.href}
+          target="_blank"
+          rel="noreferrer"
+          className="topline-contact"
+        >
+          WhatsApp <ArrowUpRight size={14} />
         </a>
       </div>
       <PortfolioNav pages={pages} />
@@ -100,6 +105,7 @@ export default function App() {
               copyLabel="Copiar"
               writeLabel="Escrever"
               emptyEmailMessage="Fale comigo pelo WhatsApp ou Instagram abaixo."
+              primaryAction={portfolio.contact.whatsapp}
               tabs={["Novas possibilidades", "Contato", "Redes sociais"]}
               pages={pages}
             />
