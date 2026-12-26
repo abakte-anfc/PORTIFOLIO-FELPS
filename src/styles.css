@@ -90,6 +90,7 @@ a {
 @media (hover: hover) and (pointer: fine) {
   .portfolio-site .ftp-photo:hover .about-photo-layer { opacity: 1; }
 }
+.portfolio-site .ftp-photo[data-touch-3d='true'] .about-photo-layer { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   .portfolio-site .ftp-photo-frame .about-photo-layer { transform: scale(1.9) translateY(5%); transition: none; }
 }

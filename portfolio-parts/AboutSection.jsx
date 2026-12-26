@@ -1,5 +1,5 @@
 "use client";
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import * as t from "react/jsx-runtime";
 import {
   Folder as F,
@@ -62,7 +62,48 @@ export function AboutSection({
       `${-((event.clientY - bounds.top) / bounds.height - 0.5) * 10}deg`,
     );
   };
+  // No celular não há mouse: tocar liga o 3D e as camadas balançam sozinhas.
+  const [touch3D, setTouch3D] = useState(false);
+  const sway = useRef(0);
+  const setTilt = (x, y) => {
+    const el = $.current;
+    if (!el) return;
+    el.style.setProperty("--photo-x", `${x}`);
+    el.style.setProperty("--photo-y", `${y}`);
+    el.style.setProperty("--ry", `${x * 10}deg`);
+    el.style.setProperty("--rx", `${-y * 10}deg`);
+  };
+  useEffect(() => {
+    if (!touch3D) return;
+    const start = performance.now();
+    const tick = (now) => {
+      const t = (now - start) / 1000;
+      setTilt(Math.sin(t * 1.6) * 0.38, Math.cos(t * 1.1) * 0.28);
+      sway.current = requestAnimationFrame(tick);
+    };
+    sway.current = requestAnimationFrame(tick);
+    const el = $.current;
+    const observer =
+      typeof window.IntersectionObserver === "function"
+        ? new window.IntersectionObserver(([entry]) => !entry.isIntersecting && ae())
+        : null;
+    if (el && observer) observer.observe(el);
+    return () => {
+      cancelAnimationFrame(sway.current);
+      observer?.disconnect();
+    };
+  }, [touch3D]);
+  const onTap = (event) => {
+    if (event.pointerType === "mouse" || !motionAllowed()) return;
+    if (touch3D) {
+      ae();
+      return;
+    }
+    setTouch3D(true);
+    setIs3D(true);
+  };
   const ae = () => {
+    setTouch3D(false);
     setIs3D(false);
     $.current?.style.setProperty("--ry", "0deg");
     $.current?.style.setProperty("--rx", "0deg");
@@ -81,15 +122,17 @@ export function AboutSection({
           t.jsx("div", {
             className: "ftp-photo",
             "data-3d": is3D ? "true" : "false",
+            "data-touch-3d": touch3D ? "true" : undefined,
             "data-layered": hasLayers ? "true" : undefined,
             tabIndex: interactive ? 0 : undefined,
             role: interactive ? "group" : undefined,
             "aria-label": interactive ? "Retrato de " + o + ", cartão com efeito 3D" : undefined,
-            onFocus: interactive ? activate : undefined,
+            onFocus: interactive ? () => { if (!touch3D) activate(); } : undefined,
             onBlur: interactive ? ae : undefined,
             ref: $,
             onPointerMove: ee,
-            onPointerLeave: ae,
+            onPointerLeave: (event) => event.pointerType === "mouse" && ae(),
+            onPointerUp: hasLayers ? onTap : undefined,
             children: t.jsxs(F, {
               tone: "blue",
               tabAt: 0.08,
