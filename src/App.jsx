@@ -10,7 +10,7 @@ import {
 import { portfolio, pages, palette } from "./data/portfolio.js";
 import { PortfolioHero } from "./components/PortfolioHero.jsx";
 import { UniverseSection } from "./components/UniverseSection.jsx";
-import { VideoCollection } from "./components/VideoCollection.jsx";
+import { StageCollection } from "./components/StageCollection.jsx";
 import { ScrollMotion } from "./components/ScrollMotion.tsx";
 import { CheckerArtwork } from "./components/CheckerArtwork.jsx";
 import { VideoModalProvider } from "./components/VideoModal.jsx";
@@ -26,7 +26,7 @@ const colors = {
 export default function App() {
   const chapters = portfolio.chapters.map((chapter) => ({
     ...chapter,
-    content: <VideoCollection videos={chapter.videos} title={chapter.title} />,
+    content: <StageCollection videos={chapter.videos} title={chapter.title} />,
   }));
   return (
     <VideoModalProvider>

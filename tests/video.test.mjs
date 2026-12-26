@@ -145,40 +145,29 @@ test("closing a contents folder pauses its video", async () => {
   await act(async () => root.unmount());
 });
 
-test("a folder paginates larger video collections with working boundaries", async () => {
-  const { VideoCollection } = await import("../.test-build/VideoCard.js");
-  const dom = new JSDOM('<div id="root"></div>');
-  globalThis.window = dom.window;
-  globalThis.document = dom.window.document;
-  globalThis.IS_REACT_ACT_ENVIRONMENT = true;
-  const videos = Array.from({ length: 7 }, (_, index) => ({
-    id: String(index),
-    title: `Projeto ${index + 1}`,
-    src: "",
-  }));
-  const root = createRoot(document.getElementById("root"));
+test("a folder stage switches videos from its list", async () => {
+  const { StageCollection } = await import("../.test-build/VideoCard.js");
+  const root = setupDom();
+  const videos = [1, 2, 3].map((n) => ({ id: String(n), title: `Projeto ${n}`, src: `/videos/p${n}.mp4` }));
+  await act(async () => root.render(React.createElement(StageCollection, { videos, title: "Projetos" })));
+  assert.equal(document.querySelectorAll(".stage-reel").length, 1);
+  const items = document.querySelectorAll(".stage-item");
+  assert.equal(items.length, 3);
+  assert.equal(items[0].getAttribute("aria-pressed"), "true");
+  await act(async () => items[2].click());
+  assert.equal(document.querySelectorAll(".stage-item")[2].getAttribute("aria-pressed"), "true");
+  assert.equal(document.querySelectorAll(".stage-item")[0].getAttribute("aria-pressed"), "false");
+  assert.ok(document.querySelector(".stage-reel video").getAttribute("src").endsWith("/videos/p3.mp4"));
+  await act(async () => root.unmount());
+});
+
+test("a folder with one video shows the stage and a single list item", async () => {
+  const { StageCollection } = await import("../.test-build/VideoCard.js");
+  const root = setupDom();
   await act(async () =>
-    root.render(
-      React.createElement(VideoCollection, { videos, title: "Projetos" }),
-    ),
+    root.render(React.createElement(StageCollection, { videos: [{ id: "1", title: "Único", src: "/videos/u.mp4" }], title: "Projetos" })),
   );
-  assert.equal(document.querySelectorAll(".video-card").length, 4);
-  assert.equal(
-    document.querySelector('[aria-label="Página anterior"]').disabled,
-    true,
-  );
-  await act(async () =>
-    document.querySelector('[aria-label="Próxima página"]').click(),
-  );
-  assert.equal(document.querySelectorAll(".video-card").length, 3);
-  assert.ok(document.body.textContent.includes("Projeto 7"));
-  assert.equal(
-    document.querySelector('[aria-label="Próxima página"]').disabled,
-    true,
-  );
-  await act(async () =>
-    document.querySelector('[aria-label="Página anterior"]').click(),
-  );
-  assert.equal(document.querySelectorAll(".video-card").length, 4);
+  assert.equal(document.querySelectorAll(".stage-reel").length, 1);
+  assert.equal(document.querySelectorAll(".stage-item").length, 1);
   await act(async () => root.unmount());
 });
