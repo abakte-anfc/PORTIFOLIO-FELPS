@@ -4,9 +4,10 @@ import React from "react";
 import { useRef, type ReactNode } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
 
 export function ScrollMotion({ children }: { children: ReactNode }) {
   const scope = useRef<HTMLDivElement>(null);
@@ -55,6 +56,55 @@ export function ScrollMotion({ children }: { children: ReactNode }) {
               overwrite: true,
             }),
         });
+
+        // Molduras de vídeo entram com leve rotação e escala.
+        const reels = gsap.utils.toArray<HTMLElement>("[data-reel-enter]", root);
+        gsap.set(reels, { opacity: 0, y: 50, rotate: -3, scale: 0.94 });
+        ScrollTrigger.batch(reels, {
+          start: "top 90%",
+          onEnter: (batch) =>
+            gsap.to(batch, {
+              opacity: 1,
+              y: 0,
+              rotate: 0,
+              scale: 1,
+              duration: 0.9,
+              ease: "power3.out",
+              stagger: 0.09,
+              overwrite: true,
+            }),
+        });
+
+        // Títulos das seções entram letra a letra, como o título do topo.
+        gsap.utils
+          .toArray<HTMLElement>(".ftp-head-title, #universe-title", root)
+          .forEach((title) => {
+            // O nome acessível fica no título (h2), não nas letras soltas.
+            const heading = title.closest("h2") ?? title;
+            if (!heading.hasAttribute("aria-label")) {
+              heading.setAttribute("aria-label", title.textContent?.trim() ?? "");
+            }
+            SplitText.create(title, {
+              type: "chars",
+              charsClass: "split-char",
+              autoSplit: true,
+              aria: "hidden",
+              onSplit: (instance) =>
+                gsap.fromTo(
+                  instance.chars,
+                  { opacity: 0, y: 44, rotateX: -22 },
+                  {
+                    opacity: 1,
+                    y: 0,
+                    rotateX: 0,
+                    duration: 0.85,
+                    ease: "power3.out",
+                    stagger: 0.03,
+                    scrollTrigger: { trigger: title, start: "top 88%", once: true },
+                  },
+                ),
+            });
+          });
 
         gsap.utils
           .toArray<HTMLElement>("[data-parallax]", root)

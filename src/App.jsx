@@ -10,9 +10,14 @@ import {
 import { portfolio, pages, palette } from "./data/portfolio.js";
 import { PortfolioHero } from "./components/PortfolioHero.jsx";
 import { UniverseSection } from "./components/UniverseSection.jsx";
-import { VideoCollection } from "./components/VideoCollection.jsx";
+import { StageCollection } from "./components/StageCollection.jsx";
 import { ScrollMotion } from "./components/ScrollMotion.tsx";
 import { CheckerArtwork } from "./components/CheckerArtwork.jsx";
+import { VideoModalProvider } from "./components/VideoModal.jsx";
+import { PlayCursor } from "./components/PlayCursor.jsx";
+import { Marquee } from "./components/Marquee.jsx";
+
+const marqueeWords = ["CRIAÇÃO", "NARRATIVA", "MOVIMENTO", "RITMO", "DETALHE"];
 import "./styles.css";
 
 const colors = {
@@ -25,9 +30,10 @@ const colors = {
 export default function App() {
   const chapters = portfolio.chapters.map((chapter) => ({
     ...chapter,
-    content: <VideoCollection videos={chapter.videos} title={chapter.title} />,
+    content: <StageCollection videos={chapter.videos} title={chapter.title} />,
   }));
   return (
+    <VideoModalProvider>
     <PortfolioShell className="portfolio-site" colors={colors}>
       <a className="portfolio-skip" href="#conteudo">
         Pular para o conteúdo
@@ -61,6 +67,7 @@ export default function App() {
               intro="Cada pasta guarda um pedaço do trabalho. Abra, explore e descubra o que acontece em cada projeto."
             />
           </div>
+          <Marquee words={marqueeWords} />
           <UniverseSection data={portfolio.universe} years={portfolio.year} pages={pages} />
           <div className="portfolio-container folder-section about-wrapper">
             <AboutSection
@@ -121,5 +128,7 @@ export default function App() {
         <a href="#cover">Voltar ao topo ↑</a>
       </footer>
     </PortfolioShell>
+    <PlayCursor />
+    </VideoModalProvider>
   );
 }

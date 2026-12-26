@@ -17,7 +17,7 @@ export function UniverseSection({ data, years, pages }) {
         {renderMeta()}
         <div className="section-heading">
           <div data-motion-item>
-            <h2 id="universe-title">
+            <h2 id="universe-title" aria-label={data.title.join(" ")}>
               {data.title[0]}
               <br />
               <span>{data.title[1]}</span>
@@ -35,7 +35,7 @@ export function UniverseSection({ data, years, pages }) {
             <div
               className={`universe-item universe-item-${index}`}
               key={video.id}
-              data-motion-item
+              data-reel-enter
             >
               <VideoCard video={video} index={index} />
             </div>

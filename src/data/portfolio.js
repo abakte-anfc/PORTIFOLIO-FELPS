@@ -46,8 +46,8 @@ export const portfolio = {
       tab: "01 / Seleção",
       points: ["Projetos", "Histórias", "Vídeos"],
       videos: [
-        { ...video("selected-1", "IA", "/videos/ia.mp4"), preload: "metadata" },
-        { ...video("selected-2", "O diferencial está na sua história", "/videos/o-diferencial-esta-na-sua-historia.mp4"), preload: "metadata" },
+        video("selected-1", "IA", "/videos/ia.mp4"),
+        video("selected-2", "O diferencial está na sua história", "/videos/o-diferencial-esta-na-sua-historia.mp4"),
       ],
     },
     {
@@ -63,7 +63,7 @@ export const portfolio = {
       tab: "03 / Experimentos",
       points: ["Processo", "Exploração", "Novos caminhos"],
       videos: [
-        video("experiment-1", "Propaganda Guaraná", "/videos/propaganda-guarana.mp4"),
+        { ...video("experiment-1", "Propaganda Guaraná", "/videos/propaganda-guarana.mp4"), shape: "square" },
         video("experiment-2", "Tomba Caixa", "/videos/tomba-caixa.mp4"),
       ],
     },
@@ -73,8 +73,8 @@ export const portfolio = {
     description:
       "A diferença não está só no conteúdo, está naquilo diante dos nossos olhos.\n\nVídeos que prendem a atenção seguem uma ciência específica que faz o público ficar grudado na tela.",
     videos: [
-      video("universe-1", "Coloração", "/videos/coloracao.mp4"),
       video("universe-2", "Dr. Bernardo — Resgate da autoestima", "/videos/dr-bernardo-resgate-da-autoestima.mp4"),
+      video("universe-1", "Coloração", "/videos/coloracao.mp4"),
       video("universe-3", "Vídeo legalzão", "/videos/video-legalzao.mp4"),
     ],
   },
